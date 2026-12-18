@@ -1,0 +1,291 @@
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+      padding: 1.25rem 0;
+    }
+    #nav.scrolled {
+      background: color-mix(in srgb, var(--brand-bg, #ffffff) 97%, transparent);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+      padding: 0.75rem 0;
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    #nav .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    #nav .nav-brand [data-lpb-logo] {
+      display: block;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    #nav .nav-links li a {
+      display: block;
+      padding: 0.4rem 0.65rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    #nav .nav-links li a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 8%, transparent);
+    }
+    #nav .nav-links li a.nav-active {
+      color: var(--brand-accent, #cd3e2d);
+    }
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.25rem;
+      background: var(--brand-accent, #cd3e2d);
+      color: #ffffff !important;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #942d20) !important;
+      transform: translateY(-1px);
+      color: #ffffff !important;
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--brand-bg, #ffffff);
+      border-top: 1px solid color-mix(in srgb, var(--brand-fg, #111111) 10%, transparent);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 1rem 0 1.5rem;
+      flex-direction: column;
+    }
+    #nav.mobile-open .nav-mobile-panel {
+      display: flex;
+    }
+    #nav .nav-mobile-panel a {
+      display: block;
+      padding: 0.7rem 2rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-mobile-panel a:hover {
+      color: var(--brand-accent, #cd3e2d);
+      background: color-mix(in srgb, var(--brand-accent, #cd3e2d) 6%, transparent);
+    }
+    #nav .nav-mobile-panel a.nav-cta-mobile {
+      margin: 0.75rem 2rem 0;
+      padding: 0.7rem 1.25rem;
+      background: var(--brand-accent, #cd3e2d);
+      color: #ffffff !important;
+      border-radius: 6px;
+      font-weight: 600;
+      text-align: center;
+    }
+    #nav .nav-mobile-panel a.nav-cta-mobile:hover {
+      background: var(--brand-accent-2, #942d20) !important;
+    }
+    @media (max-width: 1024px) {
+      #nav .nav-links {
+        gap: 0;
+      }
+      #nav .nav-links li a {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.75rem;
+      }
+    }
+    @media (max-width: 860px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="/" class="nav-brand">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/motm-industrial-sales-team-landing-page.webp" alt="Motm Industrial Sales Team Landing Page logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy">
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#problem">The Problem</a></li>
+      <li><a href="#solution">Our Solution</a></li>
+      <li><a href="#services">What We Do</a></li>
+      <li><a href="#differentiators">Why MOTM</a></li>
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#offer">Free Assessment</a></li>
+    </ul>
+
+    <a href="#lead-form" class="nav-cta">Get Started</a>
+
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-label="Site navigation">
+    <a href="#problem">The Problem</a>
+    <a href="#solution">Our Solution</a>
+    <a href="#services">What We Do</a>
+    <a href="#differentiators">Why MOTM</a>
+    <a href="#who-we-serve">Who We Serve</a>
+    <a href="#offer">Free Assessment</a>
+    <a href="#lead-form" class="nav-cta-mobile">Get Started</a>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var nav = document.getElementById('nav');
+        if (!nav) return;
+
+        // Scroll behaviour
+        function onNavScroll() {
+          if (window.scrollY > 24) {
+            nav.classList.add('scrolled');
+          } else {
+            nav.classList.remove('scrolled');
+          }
+        }
+        window.addEventListener('scroll', onNavScroll, { passive: true });
+        onNavScroll();
+
+        // Hamburger toggle
+        var hamburger = nav.querySelector('.nav-hamburger');
+        var mobilePanel = nav.querySelector('.nav-mobile-panel');
+        if (hamburger && mobilePanel) {
+          hamburger.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('mobile-open');
+            hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          // Close on link click
+          var mobileLinks = mobilePanel.querySelectorAll('a');
+          mobileLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+              nav.classList.remove('mobile-open');
+              hamburger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Smooth scroll for anchor links
+        nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener('click', function (e) {
+            var target = document.querySelector(a.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              var offset = nav.offsetHeight + 16;
+              var top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+          });
+        });
+
+        // Active link on scroll (intersection observer)
+        var sections = ['problem', 'solution', 'services', 'differentiators', 'who-we-serve', 'offer', 'lead-form'];
+        var allNavLinks = nav.querySelectorAll('a[href^="#"]');
+        function setActive(id) {
+          allNavLinks.forEach(function (a) {
+            var href = a.getAttribute('href');
+            if (href === '#' + id) {
+              a.classList.add('nav-active');
+            } else {
+              a.classList.remove('nav-active');
+            }
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+          sections.forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+</nav>
